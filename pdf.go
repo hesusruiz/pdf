@@ -45,6 +45,16 @@ type PDFOptions struct {
 	// Fonts overrides auto-discovered TrueType font paths used for @font-face embedding.
 	Fonts FontConfig
 
+	// UseEmbeddedFonts forces use of the built-in Go TrueType font family
+	// (golang.org/x/image/font/gofont) instead of searching the host OS,
+	// guaranteeing deterministic typography and PDF/A-3B font embedding across
+	// environments. Ignored when Fonts.Regular is explicitly set.
+	UseEmbeddedFonts bool
+
+	// FontDirs specifies optional additional directories to search for static
+	// TrueType/OpenType fonts before standard OS font directories.
+	FontDirs []string
+
 	// HMACSecret, when non-empty and PDF/A-3B is enabled, stores
 	// HMAC-SHA256(HMACSecret, canonicalJSON) in XMP property pdfdata:PayloadHMAC.
 	HMACSecret []byte
@@ -76,13 +86,13 @@ func GeneratePDF(renderedHTML string, dataJSON []byte, opts *PDFOptions) ([]byte
 
 	var fonts FontConfig
 	var fontErr error
-	if opts.Fonts.Regular != "" || !opts.DisablePDFA {
-		fonts, fontErr = resolveFontConfig(opts.Fonts, log)
+	if opts.Fonts.Regular != "" || opts.UseEmbeddedFonts || !opts.DisablePDFA {
+		fonts, fontErr = resolveFontConfig(opts, log)
 		if fontErr != nil {
 			return nil, fontErr
 		}
 	} else {
-		fonts, _ = resolveFontConfig(opts.Fonts, log)
+		fonts, _ = resolveFontConfig(opts, log)
 	}
 
 	preparedHTML, err := prepareHTMLForPDF(renderedHTML, fonts, log)
@@ -91,9 +101,13 @@ func GeneratePDF(renderedHTML string, dataJSON []byte, opts *PDFOptions) ([]byte
 	}
 
 	doc := document.NewDocument(document.PageSizeA4)
+	fallbackFontPath := fonts.Regular
+	if isFontDataURI(fallbackFontPath) {
+		fallbackFontPath = ""
+	}
 	htmlOpts := &foliohtml.Options{
 		AllowAbsolutePaths: true,
-		FallbackFontPath:   fonts.Regular,
+		FallbackFontPath:   fallbackFontPath,
 		Logger:             log,
 	}
 	if err := doc.AddHTML(preparedHTML, htmlOpts); err != nil {

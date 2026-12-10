@@ -32,7 +32,7 @@ func loadFixture(t *testing.T, name string) []byte {
 	return b
 }
 
-func TestRenderHTML(t *testing.T) {
+func TestRenderHTMLNoFonts(t *testing.T) {
 	origTmpl := string(loadFixture(t, "template.html"))
 	pdfTmpl := string(loadFixture(t, "template_pdf.html"))
 	sampleJSON := loadFixture(t, "sample.json")
@@ -105,6 +105,178 @@ func TestRenderHTML(t *testing.T) {
 		if fmap[code] != wantKey {
 			t.Errorf("fmap[%q] = %q, want %q", code, fmap[code], wantKey)
 		}
+	}
+}
+
+func TestRoundTripOriginal(t *testing.T) {
+	pdfTmpl := string(loadFixture(t, "template.html"))
+	sampleJSON := loadFixture(t, "sample.json")
+
+	rendered, err := RenderHTML(pdfTmpl, sampleJSON)
+	if err != nil {
+		t.Fatalf("RenderHTML: %v", err)
+	}
+
+	pdfBytes, err := GeneratePDF(rendered, sampleJSON, nil)
+	if err != nil {
+		t.Fatalf("GeneratePDF: %v", err)
+	}
+
+	// Write to a file so the user can check that it reads correctly
+	// and the visual fields show correctly
+	err = os.WriteFile("test.pdf", pdfBytes, 0644)
+	if err != nil {
+		t.Fatalf("os.WriteFile: %v", err)
+	}
+
+	// Verify PDF/A-3B catalog structures.
+	r, err := reader.Parse(pdfBytes)
+	if err != nil {
+		t.Fatalf("reader.Parse: %v", err)
+	}
+	cat := r.Catalog()
+	if cat.Get("OutputIntents") == nil {
+		t.Errorf("PDF missing /OutputIntents")
+	}
+	if cat.Get("AF") == nil {
+		t.Errorf("PDF missing /AF")
+	}
+	metaObj := cat.Get("Metadata")
+	if metaObj == nil {
+		t.Fatalf("PDF missing /Metadata")
+	}
+	resolvedMeta, err := r.ResolveObject(metaObj)
+	if err != nil {
+		t.Fatalf("resolve /Metadata: %v", err)
+	}
+	metaStream, ok := resolvedMeta.(*core.PdfStream)
+	if !ok {
+		t.Fatalf("/Metadata is %T, want *core.PdfStream", resolvedMeta)
+	}
+	xmp := string(metaStream.Data)
+	if !strings.Contains(xmp, "<pdfaid:part>3</pdfaid:part>") ||
+		!strings.Contains(xmp, "<pdfaid:conformance>B</pdfaid:conformance>") {
+		t.Errorf("XMP missing PDF/A-3B identification:\n%s", xmp)
+	}
+
+	res, err := Extract(pdfBytes, nil)
+	if err != nil {
+		t.Fatalf("Extract: %v", err)
+	}
+	if res.Source != SourceAttachment {
+		t.Errorf("Source = %q, want %q", res.Source, SourceAttachment)
+	}
+	if len(res.VisualFields) != 14 {
+		t.Errorf("VisualFields count = %d, want 14", len(res.VisualFields))
+	}
+	if len(res.VisualMismatches) != 0 {
+		t.Errorf("unexpected VisualMismatches: %+v", res.VisualMismatches)
+	}
+	for _, vf := range res.VisualFields {
+		if vf.Label == "" || vf.JSONKey == "" {
+			t.Errorf("incomplete VisualField metadata: %+v", vf)
+		}
+		if vf.JSONKey == "account_admin.id_number" && vf.Value != "" {
+			t.Errorf("expected empty account_admin.id_number, got %q", vf.Value)
+		}
+	}
+
+	extracted, err := ExtractJSON(pdfBytes)
+	if err != nil {
+		t.Fatalf("ExtractJSON: %v", err)
+	}
+	cmp, err := CompareJSON(sampleJSON, extracted)
+	if err != nil {
+		t.Fatalf("CompareJSON: %v", err)
+	}
+	if !cmp.Equal {
+		t.Fatalf("JSON mismatch: %+v", cmp)
+	}
+}
+
+func TestRoundTripGoFontPreview(t *testing.T) {
+	pdfTmpl := string(loadFixture(t, "template.html"))
+	sampleJSON := loadFixture(t, "sample.json")
+
+	rendered, err := RenderHTML(pdfTmpl, sampleJSON)
+	if err != nil {
+		t.Fatalf("RenderHTML: %v", err)
+	}
+
+	pdfBytes, err := GeneratePDF(rendered, sampleJSON, &PDFOptions{
+		UseEmbeddedFonts: true,
+	})
+	if err != nil {
+		t.Fatalf("GeneratePDF: %v", err)
+	}
+
+	// Write to a file so the user can compare visually against test.pdf.
+	if err := os.WriteFile("test_gofont.pdf", pdfBytes, 0644); err != nil {
+		t.Fatalf("os.WriteFile: %v", err)
+	}
+
+	// Verify PDF/A-3B catalog structures.
+	r, err := reader.Parse(pdfBytes)
+	if err != nil {
+		t.Fatalf("reader.Parse: %v", err)
+	}
+	cat := r.Catalog()
+	if cat.Get("OutputIntents") == nil {
+		t.Errorf("PDF missing /OutputIntents")
+	}
+	if cat.Get("AF") == nil {
+		t.Errorf("PDF missing /AF")
+	}
+	metaObj := cat.Get("Metadata")
+	if metaObj == nil {
+		t.Fatalf("PDF missing /Metadata")
+	}
+	resolvedMeta, err := r.ResolveObject(metaObj)
+	if err != nil {
+		t.Fatalf("resolve /Metadata: %v", err)
+	}
+	metaStream, ok := resolvedMeta.(*core.PdfStream)
+	if !ok {
+		t.Fatalf("/Metadata is %T, want *core.PdfStream", resolvedMeta)
+	}
+	xmp := string(metaStream.Data)
+	if !strings.Contains(xmp, "<pdfaid:part>3</pdfaid:part>") ||
+		!strings.Contains(xmp, "<pdfaid:conformance>B</pdfaid:conformance>") {
+		t.Errorf("XMP missing PDF/A-3B identification:\n%s", xmp)
+	}
+
+	res, err := Extract(pdfBytes, nil)
+	if err != nil {
+		t.Fatalf("Extract: %v", err)
+	}
+	if res.Source != SourceAttachment {
+		t.Errorf("Source = %q, want %q", res.Source, SourceAttachment)
+	}
+	if len(res.VisualFields) != 14 {
+		t.Errorf("VisualFields count = %d, want 14", len(res.VisualFields))
+	}
+	if len(res.VisualMismatches) != 0 {
+		t.Errorf("unexpected VisualMismatches: %+v", res.VisualMismatches)
+	}
+	for _, vf := range res.VisualFields {
+		if vf.Label == "" || vf.JSONKey == "" {
+			t.Errorf("incomplete VisualField metadata: %+v", vf)
+		}
+		if vf.JSONKey == "account_admin.id_number" && vf.Value != "" {
+			t.Errorf("expected empty account_admin.id_number, got %q", vf.Value)
+		}
+	}
+
+	extracted, err := ExtractJSON(pdfBytes)
+	if err != nil {
+		t.Fatalf("ExtractJSON: %v", err)
+	}
+	cmp, err := CompareJSON(sampleJSON, extracted)
+	if err != nil {
+		t.Fatalf("CompareJSON: %v", err)
+	}
+	if !cmp.Equal {
+		t.Fatalf("JSON mismatch: %+v", cmp)
 	}
 }
 

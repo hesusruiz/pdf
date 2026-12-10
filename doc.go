@@ -216,10 +216,18 @@
 // canonicalized JSON attachment (`AFRelationship: Data`). To satisfy PDF/A-3B's
 // requirement that every font be embedded:
 //
-//   - Static TrueType fonts are auto-discovered on Linux, macOS, and Windows (or
-//     supplied explicitly via [PDFOptions.Fonts]) and injected as `@font-face`
-//     rules covering weights 400, 500, and 700 (normal and italic) for all
-//     declared CSS families as well as `"helvetica"` fallback.
+//   - Static TrueType/OpenType fonts are resolved in order: explicit
+//     [PDFOptions.Fonts] overrides, [PDFOptions.UseEmbeddedFonts] (built-in
+//     Go TrueType fonts from `golang.org/x/image/font/gofont`), directory
+//     scanning across [PDFOptions.FontDirs] and standard OS font folders
+//     (Linux/Alpine, macOS, Windows), `fc-match` / generic static font
+//     fallback, and finally the built-in Go TrueType fonts as an automatic
+//     zero-dependency fallback when no host fonts are installed. Resolved fonts
+//     are injected as `@font-face` rules covering weights 400, 500, and 700
+//     (normal and italic) for all declared CSS families (including inline
+//     `style` attributes and generic families like `sans-serif`), `"helvetica"`
+//     fallback when HTML omits `font-family`, and `"courier"` when `<code>` or
+//     `<pre>` elements are present.
 //   - Empty, whitespace-only, or `<br>`-only `<td>`/`<th>` cells are normalized
 //     to a non-breaking space (`\u00A0`) before HTML-to-PDF conversion so
 //     `folio/html` does not fall back to unembedded Standard-14 Helvetica.

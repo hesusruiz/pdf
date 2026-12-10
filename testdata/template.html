@@ -4,9 +4,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="generator" content="DOME Docs Visual Template Editor (HugeRTE)">
-    <meta name="domedocs-meta"
-        content="{&quot;title&quot;:&quot;DOME_CSP_Appointment&quot;,&quot;headerLeft&quot;:&quot;DOME CSP Account administrator appointment Form&quot;,&quot;headerRight&quot;:&quot;version March 2026&quot;,&quot;footerLeft&quot;:&quot;&quot;,&quot;showPageNumbers&quot;:true,&quot;fontFamily&quot;:&quot;sans&quot;,&quot;marginPreset&quot;:&quot;wide&quot;}">
     <title>DOME_CSP_Appointment</title>
     <style>
         @page {
@@ -15,7 +12,7 @@
 
             @top-left {
                 content: "DOME CSP Account administrator appointment Form";
-                font-family: "Avenir Next", Avenir, Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+                font-family: "Go", "Lucida Grande", "Segoe UI", Ubuntu, "DejaVu Sans", "Noto Sans", sans-serif;
                 font-size: 9pt;
                 font-style: italic;
                 color: #555;
@@ -25,7 +22,7 @@
 
             @top-right {
                 content: "version March 2026";
-                font-family: "Avenir Next", Avenir, Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+                font-family: "Go", "Lucida Grande", "Segoe UI", Ubuntu, "DejaVu Sans", "Noto Sans", sans-serif;
                 font-size: 9pt;
                 font-style: italic;
                 color: #555;
@@ -35,7 +32,7 @@
 
             @bottom-left {
                 content: "";
-                font-family: "Avenir Next", Avenir, Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+                font-family: "Go", "Lucida Grande", "Segoe UI", Ubuntu, "DejaVu Sans", "Noto Sans", sans-serif;
                 font-size: 9pt;
                 color: #555;
                 vertical-align: top;
@@ -44,7 +41,7 @@
 
             @bottom-right {
                 content: "Page " counter(page) " out of " counter(pages);
-                font-family: "Avenir Next", Avenir, Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+                font-family: "Go", "Lucida Grande", "Segoe UI", Ubuntu, "DejaVu Sans", "Noto Sans", sans-serif;
                 font-size: 9.5pt;
                 color: #333;
                 vertical-align: top;
@@ -62,7 +59,8 @@
             padding: 0;
             background-color: #eef1f5;
             color: #1a1f24;
-            font-family: "Avenir Next", Avenir, Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-family: "Go", "Lucida Grande", "Segoe UI", Ubuntu, "DejaVu Sans", "Noto Sans", sans-serif;
+            font-weight: 400;
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
         }
@@ -87,7 +85,7 @@
             font-size: 9pt;
             font-style: italic;
             color: #555;
-            margin-bottom: 14pt;
+            margin-bottom: 10pt;
             padding-bottom: 4pt;
             border-bottom: 0.5pt solid #e2e8f0;
         }
@@ -132,7 +130,7 @@
         }
 
         .document-body {
-            font-family: "Avenir Next", Avenir, Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-family: "Go", "Lucida Grande", "Segoe UI", Ubuntu, "DejaVu Sans", "Noto Sans", sans-serif;
             font-size: 10.5pt;
             line-height: 1.48;
             color: #1a1f24;
@@ -148,11 +146,11 @@
         }
 
         .document-body header.doc-header {
-            margin: 0 0 12pt 0;
+            margin: 0 0 24pt 0;
         }
 
         .document-body section.doc-section {
-            margin: 12pt 0;
+            margin: 0pt 0 12pt 0;
         }
 
         .document-body section.doc-subsection {
@@ -170,7 +168,7 @@
             font-weight: 700;
             color: #006666;
             text-align: center;
-            margin: 0 0 12pt 0;
+            margin: 0 0 8pt 0;
             line-height: 1.35;
         }
 
@@ -181,7 +179,7 @@
             color: #006666;
             border-bottom: 0.75pt solid #444;
             padding-bottom: 3pt;
-            margin: 14pt 0 10pt 0;
+            margin: 0pt 0 10pt 0;
             line-height: 1.35;
             break-after: avoid;
         }
@@ -207,7 +205,7 @@
 
         .document-body h4 {
             font-size: 10.5pt;
-            font-weight: 600;
+            font-weight: 700;
             color: #334155;
             margin: 9pt 0 4pt 0;
             line-height: 1.35;
@@ -238,7 +236,7 @@
         .document-body aside.callout-box,
         .document-body div.callout-box {
             border: 0.75pt solid #555;
-            padding: 9pt 12pt;
+            padding: 7pt 9pt;
             margin: 10pt 0 14pt 0;
             background-color: #fafcfd;
             font-size: 10pt;
@@ -307,11 +305,25 @@
             font-size: 10.25pt;
         }
 
-        .document-body table.form-table th[scope="row"],
-        .document-body table.form-table td:first-child {
-            width: 38%;
+        .document-body table.form-table td.field-code {
+            width: 7%;
+            font-size: 8.5pt;
+            font-weight: 500;
+            color: #64748b;
+            background-color: #f4f7f9;
+            text-align: center;
+        }
+
+        .document-body table.form-table th[scope="row"] {
+            width: 35%;
             font-weight: 500;
             background-color: #fbfcfd;
+            text-align: left;
+        }
+
+        .document-body table.form-table td.field-value {
+            width: 58%;
+            background-color: #ffffff;
             text-align: left;
         }
 
@@ -341,7 +353,7 @@
             padding: 4pt 2pt;
             vertical-align: top;
             font-size: 10pt;
-            font-weight: normal;
+            font-weight: 400;
         }
 
         .document-body table.signature-table td:first-child,
@@ -375,7 +387,7 @@
         .document-body sup.footnote-ref a {
             color: #006666;
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         mark.preview-merged {
@@ -390,7 +402,6 @@
             color: #92400e;
             padding: 0 3pt;
             border-radius: 2pt;
-            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
             font-size: 0.88em;
         }
 
@@ -466,50 +477,87 @@
             <section class="doc-section" aria-label="Appointment Form">
                 <h2 class="section-heading">ACCEPTANCE OF DOME MARKETPLACE TERMS &amp; CONDITIONS, AND ACCOUNT
                     ADMINISTRATOR APPOINTMENT FORM</h2>
-                <p>Date: <time>{{date}}</time></p>
+                <table class="form-table date-table">
+                    <tbody>
+                        <tr>
+                            <td class="field-code">
+                                <div id="pdf.date">0.1</div>
+                            </td>
+                            <th scope="row">Date</th>
+                            <td class="field-value"><time>{{date}}</time></td>
+                        </tr>
+                    </tbody>
+                </table>
                 <p><strong>Subject</strong>: Acceptance of DOME Marketplace T&amp;Cs and designation of the Account
                     Administrator in DOME Marketplace</p>
                 <p>I, the undersigned,</p>
                 <table class="form-table">
                     <tbody>
                         <tr>
+                            <td class="field-code">
+                                <div id="pdf.legal_rep.name">1.1</div>
+                            </td>
                             <th scope="row">Name</th>
-                            <td>{{legal_rep.name}}</td>
+                            <td class="field-value">{{legal_rep.name}}</td>
                         </tr>
                         <tr>
+                            <td class="field-code">
+                                <div id="pdf.legal_rep.surname">1.2</div>
+                            </td>
                             <th scope="row">Surname</th>
-                            <td>{{legal_rep.surname}}</td>
+                            <td class="field-value">{{legal_rep.surname}}</td>
                         </tr>
                         <tr>
+                            <td class="field-code">
+                                <div id="pdf.legal_rep.id_number">1.3</div>
+                            </td>
                             <th scope="row">ID card number (optional)</th>
-                            <td>{{legal_rep.id_number}}</td>
+                            <td class="field-value">{{legal_rep.id_number}}</td>
                         </tr>
                         <tr>
-                            <th scope="row">email</th>
-                            <td>{{legal_rep.email}}</td>
+                            <td class="field-code">
+                                <div id="pdf.legal_rep.email">1.4</div>
+                            </td>
+                            <th scope="row">Email</th>
+                            <td class="field-value">{{legal_rep.email}}</td>
                         </tr>
                     </tbody>
                 </table>
+
+                <div class="page-break"></div>
                 <p>acting, as legal representative, for and on behalf of:</p>
+
                 <table class="form-table">
                     <tbody>
                         <tr>
+                            <td class="field-code">
+                                <div id="pdf.company.legal_name">2.1</div>
+                            </td>
                             <th scope="row">Entity full legal name<sup class="footnote-ref" data-footnote-id="fn-1"><a
                                         href="#fn-1">1</a></sup></th>
-                            <td>{{company.legal_name}}</td>
+                            <td class="field-value">{{company.legal_name}}</td>
                         </tr>
                         <tr>
+                            <td class="field-code">
+                                <div id="pdf.company.registered_address">2.2</div>
+                            </td>
                             <th scope="row">Registered office full address</th>
-                            <td>{{company.registered_address}}</td>
+                            <td class="field-value">{{company.registered_address}}</td>
                         </tr>
                         <tr>
+                            <td class="field-code">
+                                <div id="pdf.company.country_code">2.3</div>
+                            </td>
                             <th scope="row">Country of incorporation<sup class="footnote-ref" data-footnote-id="fn-2"><a
                                         href="#fn-2">2</a></sup></th>
-                            <td>{{company.country_code}}</td>
+                            <td class="field-value">{{company.country_code}}</td>
                         </tr>
                         <tr>
+                            <td class="field-code">
+                                <div id="pdf.company.tax_id">2.4</div>
+                            </td>
                             <th scope="row">Tax ID number</th>
-                            <td>{{company.tax_id}}</td>
+                            <td class="field-value">{{company.tax_id}}</td>
                         </tr>
                     </tbody>
                 </table>
@@ -518,10 +566,11 @@
                 <ol>
                     <li style="text-align: justify;">Confirm that I am the legal representative of Company and that I
                         have sufficient powers to sign this form on behalf of Company;</li>
-                    <li style="text-align: justify;">After having read and understood the <a
-                            href="https://onboard.dome.mycredential.eu/api/files/pbc_365946868/ki9zjz96v7re63n/20250303_dome_t_c_for_cloud_customers_6zqyb3yz7d.pdf"
-                            target="_blank" rel="noopener noreferrer">DOME Marketplace Terms and Conditions of
-                            contract</a>, confirm that Company accepts them;</li>
+                    <li style="text-align: justify;">After having read and understood the
+                        <a href="https://onboard.dome.mycredential.eu/api/files/pbc_365946868/ki9zjz96v7re63n/20250303_dome_t_c_for_cloud_customers_6zqyb3yz7d.pdf"
+                            target="_blank" rel="noopener noreferrer"> DOME Marketplace Terms and Conditions of
+                            contract </a>, confirm that Company accepts them;
+                    </li>
                     <li style="text-align: justify;">After having read and understood the information below concerning
                         the designation and the powers of an Account Administrator within the DOME Marketplace, do
                         hereby designate as the DOME Account Administrator of Company:</li>
@@ -529,30 +578,45 @@
                 <table class="form-table">
                     <tbody>
                         <tr>
+                            <td class="field-code">
+                                <div id="pdf.account_admin.name">3.1</div>
+                            </td>
                             <th scope="row">Name</th>
-                            <td>{{account_admin.name}}</td>
+                            <td class="field-value">{{account_admin.name}}</td>
                         </tr>
                         <tr>
+                            <td class="field-code">
+                                <div id="pdf.account_admin.surname">3.2</div>
+                            </td>
                             <th scope="row">Surname</th>
-                            <td>{{account_admin.surname}}</td>
+                            <td class="field-value">{{account_admin.surname}}</td>
                         </tr>
                         <tr>
+                            <td class="field-code">
+                                <div id="pdf.account_admin.id_number">3.3</div>
+                            </td>
                             <th scope="row">ID card number (optional)</th>
-                            <td>{{account_admin.id_number}}</td>
+                            <td class="field-value">{{account_admin.id_number}}</td>
                         </tr>
                         <tr>
+                            <td class="field-code">
+                                <div id="pdf.account_admin.postal_address">3.4</div>
+                            </td>
                             <th scope="row">Complete postal professional address</th>
-                            <td>{{account_admin.postal_address}}</td>
+                            <td class="field-value">{{account_admin.postal_address}}</td>
                         </tr>
                         <tr>
-                            <th scope="row">Email:</th>
-                            <td>{{account_admin.email}}</td>
+                            <td class="field-code">
+                                <div id="pdf.account_admin.email">3.5</div>
+                            </td>
+                            <th scope="row">Email</th>
+                            <td class="field-value">{{account_admin.email}}</td>
                         </tr>
                     </tbody>
                 </table>
             </section>
             <section class="doc-section" aria-label="Role and Powers of the Account Administrator">
-                <h2 class="section-heading-plain">ROLE AND POWERS OF THE ACCOUNT ADMINISTRATOR</h2>
+                <h2 class="section-heading">ROLE AND POWERS OF THE ACCOUNT ADMINISTRATOR</h2>
                 <p>The Account Administrator of the Company is the person that any entity willing to onboard on the DOME
                     Marketplace must designate to have a completely operational account in the Marketplace, i.e., an
                     account that enables the publication of the Offerings of the Company.</p>
